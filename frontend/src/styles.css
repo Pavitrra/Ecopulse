@@ -1,0 +1,427 @@
+/* ======================================================
+   RESET + VARIABLES (DESIGN SYSTEM)
+====================================================== */
+:root {
+  --primary: #0f766e;
+  --primary-dark: #115e59;
+  --accent: #22c55e;
+  --danger: #ef4444;
+
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #64748b;
+
+  --dark-bg: #020617;
+  --dark-card: #020617;
+  --dark-text: #e5e7eb;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ======================================================
+   APP + DARK MODE
+====================================================== */
+.app {
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+.app.dark {
+  background: var(--dark-bg);
+  color: var(--dark-text);
+}
+
+/* ======================================================
+   TOPBAR (PREMIUM HEADER)
+====================================================== */
+.topbar {
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  background: linear-gradient(135deg, #0f766e, #115e59);
+  color: white;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.topbar h2 {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 26px;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  height: 2px;
+  width: 0;
+  background: white;
+  transition: 0.3s;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.topbar button {
+  background: rgba(255, 255, 255, 0.18);
+  border: none;
+  padding: 8px 14px;
+  color: white;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* ======================================================
+   STATS BAR (EXECUTIVE FEEL)
+====================================================== */
+.stats-bar {
+  display: flex;
+  gap: 40px;
+  padding: 16px 36px;
+  background: linear-gradient(90deg, #ecfeff, #f0fdf4);
+  font-weight: 700;
+}
+
+.app.dark .stats-bar {
+  background: #020617;
+}
+
+/* ======================================================
+   MAIN CONTENT
+====================================================== */
+.content {
+  padding: 36px;
+}
+
+/* ======================================================
+   CARDS (GLASSY / MODERN)
+====================================================== */
+.card {
+  background: var(--card);
+  padding: 26px;
+  border-radius: 20px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.08);
+  margin-bottom: 28px;
+}
+
+.app.dark .card {
+  background: var(--dark-card);
+}
+
+/* ======================================================
+   DASHBOARD GRID
+====================================================== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 26px;
+}
+
+.grid .card {
+  text-align: center;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.grid .card span {
+  display: block;
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* ======================================================
+   TABLES (ENTERPRISE STYLE)
+====================================================== */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.table th {
+  background: #0f766e;
+  color: white;
+  padding: 16px;
+  text-align: left;
+  font-weight: 700;
+}
+
+.table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.table tr:hover {
+  background: #ecfeff;
+}
+
+.app.dark .table tr:hover {
+  background: #020617;
+}
+
+/* ======================================================
+   STATUS BADGES
+====================================================== */
+.badge {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  color: white;
+}
+
+.Reported {
+  background: #f59e0b;
+}
+
+.ActionPlanned {
+  background: #0284c7;
+}
+
+.Resolved {
+  background: #16a34a;
+}
+
+
+button {
+  font-family: inherit;
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 10px;
+}
+
+
+.map {
+  height: 78vh;
+  width: 100%;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.25);
+}
+
+.leaflet-popup-content {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.leaflet-popup button {
+  width: 100%;
+  margin-top: 8px;
+  padding: 8px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 10px;
+}
+
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.modal {
+  background: white;
+  padding: 32px;
+  border-radius: 22px;
+  width: 420px;
+  box-shadow: 0 50px 120px rgba(0, 0, 0, 0.4);
+}
+
+.modal input {
+  width: 100%;
+  padding: 12px;
+  margin: 14px 0;
+  border-radius: 10px;
+  border: 1px solid #cbd5f5;
+}
+
+
+.login-page {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #0f766e, #115e59);
+}
+
+.login-card {
+  background: white;
+  padding: 42px;
+  width: 360px;
+  border-radius: 26px;
+  box-shadow: 0 60px 150px rgba(0, 0, 0, 0.45);
+  text-align: center;
+}
+
+.login-card h2 {
+  font-size: 26px;
+  font-weight: 800;
+  margin-bottom: 22px;
+}
+
+.login-card input,
+.login-card select {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  border: 1px solid #cbd5f5;
+}
+
+.login-card button {
+  width: 100%;
+  padding: 12px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+
+.app.dark .topbar {
+  background: #020617;
+}
+
+.app.dark .login-card {
+  background: #020617;
+  color: white;
+}
+
+
+.modal input[type="text"],
+.modal select,
+.modal input[type="file"] {
+  height: 46px;
+  border-radius: 12px;
+  border: 1.5px solid #cbd5f5;
+  font-size: 14px;
+  padding: 10px 14px;
+  background: #ffffff;
+  transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+.modal input:focus,
+.modal select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.15);
+}
+
+
+.modal select {
+  appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg fill='%2364748b' height='20' viewBox='0 0 24 24' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 40px;
+}
+
+.modal input[type="file"] {
+  padding: 8px 12px;
+  background: #f8fafc;
+  cursor: pointer;
+}
+
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+
+.modal-actions button:not(.btn-danger) {
+  background: var(--primary);
+  color: white;
+  border-radius: 12px;
+  padding: 10px 20px;
+  font-weight: 700;
+  border: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.modal-actions button:not(.btn-danger):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(15, 118, 110, 0.35);
+}
+
+
+.modal-actions .btn-danger {
+  border-radius: 12px;
+  padding: 10px 18px;
+  font-weight: 700;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.modal-actions .btn-danger:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(239, 68, 68, 0.35);
+}
+
+
+.badge {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  color: white;
+  display: inline-block;
+}
+
+
+.UnderReview {
+  background-color: #f59e0b; /* orange */
+}
+
+.ActionPlanned {
+  background-color: #0284c7; /* blue */
+}
+
+.Resolved {
+  background-color: #16a34a; /* green */
+}
+
